@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أبواب حرف الباء</title>
+<style>
+:root{--bg:#fff7e6;--ink:#3b2a14;--card:#fff;--door:#b9722f;--door2:#8f5420;--acc:#e0245e;--ok:#2e9e5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1710;--ink:#f6e9d2;--card:#2b2216;--door:#a9621f;--door2:#7c4515;--acc:#ff6b8f;--ok:#4cd08a}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;text-align:center;padding:14px;min-height:100vh}
+h1{margin:4px 0;font-size:1.5rem}
+.bar{max-width:420px;margin:8px auto;height:12px;background:var(--card);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+#pos{font-size:1.1rem;margin:6px}
+#letter{font-size:4.5rem;color:var(--acc);line-height:1.2;font-weight:bold}
+.scene{position:relative;width:min(260px,80vw);height:340px;margin:10px auto;perspective:900px}
+.room{position:absolute;inset:0;background:var(--card);border-radius:120px 120px 8px 8px;border:10px solid var(--door2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#emo{font-size:4.5rem}
+#word{font-size:2.4rem;font-weight:bold}
+#word b{color:var(--acc)}
+.door{position:absolute;inset:0;background:var(--door);border-radius:120px 120px 8px 8px;border:10px solid var(--door2);transform-origin:right center;transition:transform .9s;cursor:pointer;display:flex;align-items:center;justify-content:flex-start;padding:0 18px}
+.door::before{content:"";position:absolute;top:22%;left:20%;right:20%;height:30%;border:6px solid var(--door2);border-radius:60px 60px 6px 6px}
+.knob{width:26px;height:26px;border-radius:50%;background:gold;border:3px solid #a67c00;position:relative}
+.door.open{transform:rotateY(105deg);cursor:default}
+.door.knock{animation:k .15s 6}
+@keyframes k{50%{transform:translateX(5px)}}
+.hint{font-size:1rem;opacity:.8}
+button{font:inherit;font-size:1.2rem;padding:10px 26px;border:0;border-radius:30px;background:var(--acc);color:#fff;cursor:pointer;margin:6px}
+button[hidden]{display:none}
+#end{font-size:1.6rem;color:var(--ok);margin:10px}
+</style>
+</head>
+<body>
+<h1>🚪 أبواب حرف الباء</h1>
+<div id="pos"></div>
+<div id="letter"></div>
+<div class="scene">
+  <div class="room"><div id="emo"></div><div id="word"></div></div>
+  <div class="door" id="door"><div class="knob"></div></div>
+</div>
+<div class="hint" id="hint">اِطرُق البابَ لِيَنفتح 👆</div>
+<button id="next" hidden>الباب التالي ◀</button>
+<button id="again" hidden>🔁 من جديد</button>
+<div><button id="mix" style="background:var(--door2);font-size:1rem;padding:8px 20px">🔀 ترتيب عشوائي</button></div>
+<div id="end"></div>
+<div class="bar"><i id="fill"></i></div>
+<div id="cnt"></div>
+<script>
+const P=["في أول الكلمة","في وسط الكلمة","في آخر الكلمة"];
+const D=[
+[0,"بَ","🦆",["","بَ","طَّة"]],[0,"بَ","🐄",["","بَ","قَرَة"]],[0,"بُ","🍊",["","بُ","رْتُقَال"]],[0,"بُ","🐦",["","بُ","لْبُل"]],[0,"بِ","🍉",["","بِ","طِّيخ"]],[0,"بِ","👧",["","بِ","نْت"]],
+[1,"بَ","📚",["مَكْتَ","بَ","ة"]],[1,"بَ","🛒",["عَرَ","بَ","ة"]],[1,"بُ","🌾",["حُ","بُ","وب"]],[1,"بِ","❤️",["حَ","بِ","يب"]],[1,"بِ","🌸",["رَ","بِ","يع"]],[1,"بْ","7️⃣",["سَ","بْ","عَة"]],[1,"بْ","🌱",["نَ","بْ","تَة"]],
+[1,"بَّ","🫘",["حَ","بَّ","ة"]],[1,"بَّ","🧢",["قُ","بَّ","عَة"]],[1,"بُّ","💞",["حُ","بُّ","هَا"]],[1,"بِّ","🤍",["حُ","بِّ","ي"]],
+[2,"بَ","✍️",["كَتَ","بَ",""]],[2,"بُ","✏️",["يَكْتُ","بُ",""]],[2,"بِ","📖",["كِتَا","بِ",""]],[2,"بْ","🐶",["كَلْ","بْ",""]],
+[2,"بَّ","🐻",["الدُّ","بَّ",""]],[2,"بُّ","🐻",["الدُّ","بُّ",""]],[2,"بِّ","🐻",["لِلدُّ","بِّ",""]],
+[2,"بٌ","🍇",["عِنَ","بٌ",""]],[2,"بًا","🐺",["ذِئْ","بًا",""]],[2,"بٍ","📘",["كِتَا","بٍ",""]]
+];
+let i=0,opened=false;
+const $=id=>document.getElementById(id);
+let ac;
+function beep(f,t){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.13)}catch(e){}}
+function say(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang="ar";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function show(){
+  const d=D[i];opened=false;
+  $("door").className="door";
+  $("pos").textContent="الباب "+(i+1)+" من "+D.length+" — "+P[d[0]]+(/ّ/.test(d[1])?" — بالشدّة":/[ًٌٍ]/.test(d[1])?" — بالتنوين":"");
+  $("letter").textContent=d[1];
+  $("emo").textContent="";$("word").textContent="";
+  $("hint").style.display="";$("next").hidden=true;$("again").hidden=true;$("end").textContent="";
+  $("fill").style.width=(i/D.length*100)+"%";
+  $("cnt").textContent="";
+}
+function knock(){
+  if(opened)return;opened=true;
+  const d=D[i],door=$("door");
+  door.classList.add("knock");
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.currentTime;[0,.3,.6].forEach(x=>beep(160,n+x))}catch(e){}
+  setTimeout(()=>{
+    door.classList.remove("knock");
+    $("emo").textContent=d[2];
+    $("word").innerHTML=d[3][0]+"<b>"+d[3][1]+"</b>"+d[3][2];
+    door.classList.add("open");
+    $("hint").style.display="none";
+    say(d[3].join(""));
+    $("fill").style.width=((i+1)/D.length*100)+"%";
+    if(i<D.length-1)$("next").hidden=false;
+    else{$("end").textContent="🎉 أحسنتَ! فتحتَ كلَّ أبواب حرف الباء";$("again").hidden=false}
+  },1000);
+}
+const D0=[...D];let rnd=false;
+$("mix").onclick=()=>{rnd=!rnd;if(rnd){for(let j=D.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[D[j],D[k]]=[D[k],D[j]]}}else{D.splice(0,D.length,...D0)}i=0;$("mix").textContent=rnd?"↩︎ الترتيب الأصلي":"🔀 ترتيب عشوائي";show()};
+$("door").onclick=knock;
+$("next").onclick=()=>{i++;show()};
+$("again").onclick=()=>{if(rnd){rnd=false;$("mix").click()}else{i=0;show()}};
+show();
+</script>
+</body>
+</html>
